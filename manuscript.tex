@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp Partial-Wave Positivity Endpoints for Two Deformations of the Veneziano Amplitude},pdfauthor={Xiuzhi Yang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{R_N}
+\newcommand{\D}{\Delta_u^2}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp Partial-Wave Positivity Endpoints for Two Deformations of the Veneziano Amplitude}
+\author{Xiuzhi Yang}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Wan, Wang and Zhou constructed two deformations of the Veneziano amplitude which preserve specified infrared data and have nonnegative partial-wave coefficients for \(4\le D\le10\) and \(0<\eps\le 1/1024\). They explicitly left the optimal positivity endpoint open. Using their all-level coefficientwise estimate with its level dependence retained, we determine the sharp endpoint of both deformation families in every integer dimension \(D=4,\ldots,10\). In all fourteen cases the first obstruction is the scalar at mass level five. For the first family, the common-dimension endpoint is \(14/33\); for the second it is an explicit expression in their normalization constants, approximately \(0.4269934935\). The proof combines an analytic decreasing tail bound with 2054 exact rational coefficient comparisons. A standalone verification script and the finite coefficient table accompany this note. The argument uses the original paper's published estimate and is not an independent verification of that estimate.
+\end{abstract}
+
+\section{Setting and result}
+Let \(D\in\{4,5,\ldots,10\}\) and set \(\nu=(D-3)/2\). We use the unit mass normalization and deformation notation of Wan, Wang and Zhou~\cite{wwz}. For \(\gamma\in\{0,1,2\}\), their massive pole residue is
+\begin{equation}\label{eq:res}
+ R_N^{(\gamma)}(u)=\frac{(u+\gamma+1)_{N-2\gamma-1}}{(N+\gamma)!},
+ \qquad N\ge2\gamma+1,
+\end{equation}
+and is zero for smaller \(N\). Here \((z)_k\) denotes the rising factorial. The variable \(x=1+2u/N\) is the angular variable at the \(N\)-th massive pole. Write
+\[
+ R_N^{(\gamma)}(u)=\sum_{\ell\ge0}g^{(\gamma)}_{N,\ell}(D)
+ \frac{C_\ell^{(\nu)}(x)}{C_\ell^{(\nu)}(1)} .
+\]
+By the positivity argument in \cite[\S3.1]{wwz}, all these coefficients are nonnegative. Their support satisfies \(\ell\le N-2\gamma-1\) and \(\ell\equiv N-1\pmod2\).
+
+The two massive partial-wave coefficients of \cite[Eqs.~(28), (30)]{wwz} are
+\begin{align}
+g^{\mathrm I}_{N,\ell}(\eps)
+ &=\frac{g^{(0)}_{N,\ell}-\eps g^{(2)}_{N,\ell}}
+ {1-\eps W^{(2)}/W^{(0)}},\label{eq:I}\\
+g^{\mathrm {II}}_{N,\ell}(\eps)
+ &=(1-\kappa\eps)g^{(0)}_{N,\ell}
+  +\lambda\eps g^{(1)}_{N,\ell}-\eps g^{(2)}_{N,\ell}.\label{eq:II}
+\end{align}
+Their constants, written without the common indices \((0,1)\), are
+\begin{align*}
+W^{(0)}&=\tfrac74\zeta(4),\\
+W^{(1)}&=\tfrac{85}{24}-\zeta(2)-\tfrac74\zeta(4),\\
+W^{(2)}&=\tfrac5{32}\zeta(2)+\tfrac7{32}\zeta(4)-\tfrac{204779}{414720},\\
+A^{(1)}&=\tfrac{29}{24}-\zeta(3),\qquad
+A^{(2)}=\tfrac18\zeta(3)-\tfrac{2077}{13824}.
+\end{align*}
+The constants \(\lambda,\kappa\) solve
+\[
+ -\kappa\zeta(3)+\lambda A^{(1)}=A^{(2)},\qquad
+ -\kappa W^{(0)}+\lambda W^{(1)}=W^{(2)}.
+\]
+Equivalently,
+\begin{equation}\label{eq:constants}
+\lambda=\frac{A^{(2)}-W^{(2)}\zeta(3)/W^{(0)}}
+ {A^{(1)}-W^{(1)}\zeta(3)/W^{(0)}},
+\qquad
+\kappa=\frac{\lambda W^{(1)}-W^{(2)}}{W^{(0)}}.
+\end{equation}
+The original authors established nonnegativity throughout a small common interval and explicitly noted, in footnote 3, that their upper parameter value was not optimized.
+
+Define the scalar ratios at the fifth mass level by
+\begin{equation}\label{eq:ab}
+ a_D=\frac{g^{(1)}_{5,0}(D)}{g^{(0)}_{5,0}(D)},\qquad
+ b_D=\frac{g^{(2)}_{5,0}(D)}{g^{(0)}_{5,0}(D)} .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For either of the two fixed deformation families in \cite{wwz}, at an integer dimension \(D\in\{4,\ldots,10\}\), all massive partial-wave coefficients are nonnegative exactly on the interval \(0\le\eps\le\eps^*\) among defined amplitudes with \(\eps\ge0\). The endpoints are
+\[
+ \boxed{\eps^*_{\mathrm I}(D)=\frac1{b_D}},\qquad
+ \boxed{\eps^*_{\mathrm {II}}(D)=\frac1{\kappa+b_D-\lambda a_D}},
+\]
+with exact rational \(a_D,b_D\) as in Table~\ref{tab:endpoints}. Both endpoints are attained. In particular, requiring nonnegativity simultaneously in all seven dimensions gives the Type I endpoint \(14/33\) and the Type II endpoint
+\[
+ \left(\kappa+\frac{33}{14}-\frac{22}{3}\lambda\right)^{-1}
+ \simeq 0.4269934935 .
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Exact scalar ratios and Type I endpoints; the Type II exact expression is given by Theorem~\ref{th:main}.}
+\label{tab:endpoints}
+\begin{tabular}{crrrr}
+\toprule
+\(D\)&\(a_D\)&\(b_D\)&\(\eps^*_{\mathrm I}\)&\(\eps^*_{\mathrm {II}}\) (approx.)\\
+\midrule
+4&\(11/114\)&\(1/133\)&\(133\)&136.603109\\
+5&\(28/197\)&\(64/4137\)&\(4137/64\)&65.887872\\
+6&\(7/33\)&\(1/33\)&\(33\)&33.483758\\
+7&\(304/921\)&\(128/2149\)&\(2149/128\)&16.983557\\
+8&\(9/16\)&\(1/8\)&\(8\)&8.075163\\
+9&\(68/57\)&\(128/399\)&\(399/128\)&3.141367\\
+10&\(22/3\)&\(33/14\)&\(14/33\)&0.426993\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analytic reduction to finitely many levels}
+For polynomials, let \(F\preceq_D G\) mean that all coefficients of \(G-F\) in the above normalized Gegenbauer basis are nonnegative. A direct input from the source is the bound at \(D=10\), for \(N\ge6\),
+\begin{equation}\label{eq:source}
+ \Delta_u^2 R_N^{(0)}\preceq_{10}256N R_N^{(0)},
+ \qquad \Delta_u^2 f(u)=f(u+1)-2f(u)+f(u-1).
+\end{equation}
+This is Eq.~(35) of \cite{wwz}. The central second difference preserves Gegenbauer positivity by the even-derivative argument in their Eqs.~(22)--(23). Applying the operator to~\eqref{eq:source} once more,
+\[
+ (\Delta_u^2)^2 R_N^{(0)}
+ \preceq_{10}256N\Delta_u^2 R_N^{(0)}
+ \preceq_{10}(256N)^2R_N^{(0)}.
+\]
+Using the identity following their Eq.~(35),
+\[
+ (\Delta_u^2)^2R_N^{(0)}
+ =(N^2-1)(N^2-4)(N-3)(N-4)R_N^{(2)},
+\]
+we obtain the level-dependent bound
+\begin{equation}\label{eq:T}
+ R_N^{(2)}\preceq_{10}T(N)R_N^{(0)},\qquad
+ T(N)=\frac{65536N^2}{(N^2-1)(N^2-4)(N-3)(N-4)} .
+\end{equation}
+The nonnegative connection coefficients between Gegenbauer polynomials in Eq.~(33) of \cite{wwz} transfer \eqref{eq:T} from \(D=10\) to every lower dimension under consideration. Consequently \(g^{(2)}_{N,\ell}\le T(N)g^{(0)}_{N,\ell}\). Note that \(T(N)\) is strictly decreasing for real \(N\ge6\): after cancellation of \(N^2\), its denominator is the product
+\[
+ (N-1/N)(N-4/N)(N-3)(N-4)
+\]
+of four strictly positive increasing factors.
+
+The key improvement is not a new proof of \eqref{eq:source}; it is retaining the dependence of \(T\) on the level instead of rounding to a fixed large constant. This yields a finite certificate with an explicit cutoff in each dimension.
+
+\section{Exact coefficient projection and certificate}
+Equation~\eqref{eq:res} gives the monomial coefficients \(c_k\) in
+\[
+ R_N^{(\gamma)}(u)=\sum_k c_kx^k
+ =\frac{\displaystyle\prod_{k=\gamma+1}^{N-\gamma-1}(Nx+2k-N)}
+ {2^{N-2\gamma-1}(N+\gamma)!}.
+\]
+For a polynomial \(P(x)=\sum_k c_kx^k\), define
+\begin{equation}\label{eq:proj}
+ \mathcal{P}_{D,\ell}(P)=\sum_{j\ge0}c_{\ell+2j}
+ \frac{(\ell+2j)!}{(2j)!}
+ \frac{(1/2)_j}{(\ell+(D-1)/2)_j}.
+\end{equation}
+The sum is finite since \(P\) is a polynomial. To derive this formula, apply the Rodrigues formula for the Gegenbauer polynomials with weight \((1-x^2)^{\nu-1/2}\). After \(\ell\) integrations by parts, boundary terms vanish and the coefficient is a positive normalization factor times the weighted integral of \(P^{(\ell)}(x)\) against \((1-x^2)^{\ell+\nu-1/2}\). Odd powers integrate to zero. The ratio of the even moments of degree \(2j\) and degree zero is
+\[
+ \frac{\int_{-1}^1 x^{2j}(1-x^2)^{\ell+\nu-1/2}\,dx}
+ {\int_{-1}^1 (1-x^2)^{\ell+\nu-1/2}\,dx}
+ =\frac{(1/2)_j}{(\ell+\nu+1)_j}.
+\]
+All omitted factors depend on \(D,\ell\) but not on the residue polynomial; the normalized Gegenbauer coefficient ratios of two polynomials at the same \((D,N,\ell)\) equal the ratios of \eqref{eq:proj}. This formula uses rationals only for integer dimensions.
+
+Let
+\[
+ L_D=b_D-\tfrac3{1000}a_D .
+\]
+We compute every active deformation ratio \(g^{(2)}_{N,\ell}/g^{(0)}_{N,\ell}\) for \(5\le N\le C_D\) and
+\(0\le\ell\le N-5\), \(\ell\equiv N-1\pmod 2\).
+The cutoff \(C_D\) is selected so \(T(C_D+1)<L_D\).
+The finite maximum \(M_D\) excluding \((5,0)\) is reported in Table~\ref{tab:cert}. In every row
+\begin{equation}\label{eq:gap}
+0\le M_D<L_D,\qquad 0<T(C_D+1)<L_D .
+\end{equation}
+Each comparison is rational, not a comparison of rounded decimals. Our companion Python script evaluates the coefficients by multiplication of the integer linear factors and \eqref{eq:proj}, checks positive denominators, and produces the complete table. The number of active pairs is 2054, including the seven maximizers.
+
+\begin{table}[ht]
+\centering
+\caption{Exact finite certificate and bounding tail. The last column is displayed as a decimal for readability; the script uses the exact fraction in \eqref{eq:T}.}
+\label{tab:cert}
+\begin{tabular}{rrrrr}
+\toprule
+\(D\)&\(C_D\)&Active pairs&\(M_D\)&\(T(C_D+1)\) (approx.)\\
+\midrule
+4&56&702&\(1/656\)&0.007059\\
+5&47&484&\(2/763\)&0.014397\\
+6&40&342&\(1/224\)&0.027811\\
+7&34&240&\(2/259\)&0.054151\\
+8&28&156&\(11/784\)&0.120603\\
+9&23&100&\(1/35\)&0.273268\\
+10&14&30&\(715/7092\)&2.256567\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also need the elementary bounds
+\begin{equation}\label{eq:bounds}
+ W^{(0)}>1,\quad W^{(2)}<10^{-3},\quad
+ 0<\lambda<3\times 10^{-3},\quad \kappa>0.
+\end{equation}
+For reproducibility the companion script verifies these by rational intervals: it bounds \(\pi\) via alternating Machin arctangent series, obtains \(\zeta(2)=\pi^2/6\) and \(\zeta(4)=\pi^4/90\), and encloses \(\zeta(3)\) from the sum of its first 10000 terms using the integral tail bounds \(1/[2(10001)^2]\) and \(1/[2(10000)^2]\). In the finite sum, downward rounding to multiples of \(10^{-24}\) yields a rigorous error less than \(10^{-20}\). All interval arithmetic for~\eqref{eq:constants} is then rational. In particular \(\lambda\) and \(\kappa\) are positive and their denominators in~\eqref{eq:constants} are nonzero.
+
+\section{Sharpness proof}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix \(D\). For every pair with \(g^{(0)}_{N,\ell}>0\), put
+\(q=g^{(2)}_{N,\ell}/g^{(0)}_{N,\ell}\) and
+\(p=g^{(1)}_{N,\ell}/g^{(0)}_{N,\ell}\). Both are nonnegative. If the deformation coefficient \(g^{(2)}_{N,\ell}\) is inactive, then \(q=0\). Otherwise, for all pairs except \((5,0)\), either \eqref{eq:gap} applies directly to \(N\le C_D\) or the decreasing tail \eqref{eq:T} proves \(q<L_D\) for \(N>C_D\). Thus \(q\le b_D\), with equality at \((5,0)\). Because \(b_D\ge 1/133\) in the table and \eqref{eq:bounds} holds, the denominator in \eqref{eq:I} is positive throughout the stated Type I interval and in a neighborhood beyond its upper endpoint. The numerator is nonnegative if \(\eps\le 1/b_D\), and turns negative at the fifth-level scalar if \(\eps>1/b_D\) while the denominator is positive. If the denominator becomes negative at a larger parameter, the first massive scalar (undeformed by \(\gamma=2\)) is negative. At a zero denominator the parametrization is not defined.
+
+For the second family, \eqref{eq:II} divided by \(g^{(0)}_{N,\ell}\) is
+\[
+ 1-\eps(\kappa+q-\lambda p).
+\]
+Since \(p\ge0\) and \(\lambda>0\), for all pairs other than \((5,0)\),
+\[
+ \kappa+q-\lambda p
+ \le \kappa+q
+ < \kappa+L_D
+ < \kappa+b_D-\lambda a_D .
+\]
+Here the first strict inequality also holds in the inactive case because \(L_D>0\). The final strict inequality uses \(\lambda<3/1000\) and \(a_D>0\). The right side is positive by \eqref{eq:bounds} and \(L_D>0\); it is exactly attained by the scalar at \(N=5\). Hence its reciprocal is both a sufficient and necessary endpoint. For a wave with \(g^{(0)}_{N,\ell}=0\), the coefficient \(g^{(2)}_{N,\ell}\) is zero by~\eqref{eq:T} for \(N\ge6\), by the exact level-five computation or inactive spin for \(N=5\), and by absence of the deformation below level five. Type I then has zero coefficient and Type II has \(\lambda\eps g^{(1)}_{N,\ell}\ge0\). This completes the endpoint sharpness argument, including equality.
+
+Finally, the nonnegative connection formula from dimension ten to each lower dimension ensures that the simultaneous-dimension endpoints are the dimension-ten endpoints; each is saturated by its fifth-level scalar.
+\end{proof}
+
+\section{Scope and reproducibility}
+The result determines the exact positivity intervals of the two prescribed deformation families, with the original massive spectrum, for the seven specified integer dimensions. It is not a uniqueness result for general string amplitudes, a classification of all possible deformations, or a proof of an unrestricted fixed-Wilson-data conjecture. The published coefficientwise bound \eqref{eq:source} is an explicit dependency. Its proof in Appendix A of \cite{wwz} is not independently re-established here. The finite part is directly reproducible: run \texttt{python verify\_endpoints.py} from the accompanying repository. The script uses only the Python standard library and writes \texttt{finite\_ratios.csv}. It verifies the seven finite and infinite-tail gaps and the normalization constant bounds using exact rational arithmetic.
+
+\smallskip
+\noindent\textbf{AI disclosure.} ChatGPT was used to assist with the derivation, computational verification, and manuscript preparation. This manuscript has not been formally verified or peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{wwz} S.-L. Wan, J.-Y. Wang and S.-Y. Zhou,
+\emph{IR extremality and UV softness in string bootstrap},
+arXiv:2610.27084v1 [hep-th] (19 October 2026),
+\url{https://arxiv.org/abs/2610.27084v1}.
+\end{thebibliography}
+\end{document}
