@@ -20,3 +20,12 @@ amplitude families or general S-matrix uniqueness.
 
 ChatGPT was used to assist with derivation, computational verification, and
 manuscript preparation. This manuscript has not been formally verified or peer reviewed.
+
+## Lean formalization (23 December 2026)
+
+The [Lean source and replay instructions](lean/README.md) independently establish
+the full sharp mathematical endpoints for both deformation families, including
+Eq. (35) and its coefficient representation, all dimensions 4–10, all levels and
+spins, and equality at level five, spin zero. The earlier manuscript statement
+about formal verification describes the original manuscript release. The pinned
+proof uses Lean 4.19.0 and only the three standard Lean axioms; this is not peer review.
